@@ -129,6 +129,7 @@ def cli_profile(args):
 
     pp.process_args(args)
 
+    args.callers = [args.caller]
     variants_profile = pp.run_profiler(args)
     if 'rules' in args.conf:
         rules_applied = pp.apply_rules(args.conf['rules'], variants_profile)

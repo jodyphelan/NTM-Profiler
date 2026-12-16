@@ -60,7 +60,10 @@ def add_taxonomy_info(
     notes = defaultdict(list)
     if args.species_conf and 'taxonomy_info' in args.species_conf:
         for row in csv.DictReader(open(args.species_conf['taxonomy_info'])):
-            notes[row['gtdb_species']].append(row['notes'])
+            name = row.get('gtdb_species') or row.get('species')
+            note = row.get('notes') or row.get('complex')
+            if name and note:
+                notes[name].append(note)
     for t in species.taxa:
         if t.species in notes:
             t.notes += notes[t.species]
